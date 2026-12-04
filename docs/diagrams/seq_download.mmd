@@ -1,0 +1,28 @@
+sequenceDiagram
+  autonumber
+  actor U as Студент
+  participant B as Браузер
+  participant W as Flask (web/catalog)
+  participant R as repo + access
+  participant D as SQLite
+  participant S as Сховище файлів
+  U->>B: клік «Завантажити»
+  B->>W: GET /versions/42/download (cookie сесії)
+  W->>W: before_request: завантажити користувача із сесії
+  W->>R: get_version_for_access(user, 42)
+  R->>D: SELECT версія, потім SELECT 1 … WHERE view_clause
+  alt доступу немає
+    R->>D: INSERT audit_log(download_denied)
+    R-->>W: Forbidden
+    W-->>B: 403 (HTML або problem+json)
+  else лише поточна версія для студента
+    R->>D: manage_clause для старої версії
+    R-->>W: Forbidden (стара версія)
+    W-->>B: 403
+  else дозволено
+    R-->>W: запис версії
+    W->>S: відкрити instance/storage/ab/<uuid>
+    S-->>W: байти
+    W->>D: INSERT download_records
+    W-->>B: 200 + Content-Disposition: attachment
+  end

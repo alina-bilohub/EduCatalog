@@ -1,0 +1,10 @@
+digraph G { rankdir=LR; graph [fontname="DejaVu Sans" dpi=200 pad=0.2]; node [fontname="DejaVu Sans" fontsize=11]; edge [fontname="DejaVu Sans" fontsize=10]; node [shape=box style="rounded,filled" fillcolor="#eef2ff" color="#1d4ed8"];
+  L [label="Вхід\n/login"]; C [label="Каталог\n/catalog"]; M [label="Картка матеріалу\n/materials/{id}"];
+  N [label="Новий матеріал\n/materials/new" fillcolor="#fef3c7"]; E [label="Редагування і доступ\n/materials/{id}/edit" fillcolor="#fef3c7"];
+  AR [label="Архів\n/archive" fillcolor="#fef3c7"]; P [label="Перегляд файла\n/versions/{id}/view"]; D [label="Завантаження\n/versions/{id}/download"];
+  U [label="Користувачі\n/admin/users" fillcolor="#fee2e2"]; DS [label="Дисципліни\n/admin/disciplines" fillcolor="#fee2e2"]; AU [label="Журнал\n/admin/audit" fillcolor="#fee2e2"];
+  X [label="Сторінка помилки\n403 / 404 / 409 / 413" shape=box fillcolor="#f3f4f6" color="#6b7280"];
+  L -> C [label="успішний вхід"]; C -> M [label="вибір матеріалу"]; M -> P; M -> D; M -> E; M -> C [label="назад"];
+  C -> N; N -> M [label="створено"]; E -> M; C -> AR; AR -> M [label="відновити"]; M -> AR [label="в архів" style=dashed];
+  C -> U; C -> DS; C -> AU; M -> X [style=dashed label="немає прав"]; D -> X [style=dashed];
+}

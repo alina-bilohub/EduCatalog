@@ -1,0 +1,28 @@
+sequenceDiagram
+  autonumber
+  actor T1 as Викладач (вкладка 1)
+  actor T2 as Викладач (вкладка 2)
+  participant W as Flask
+  participant R as repo.add_version
+  participant D as SQLite (BEGIN IMMEDIATE)
+  participant S as Сховище
+  T1->>W: POST /materials/7/versions (base=1, файл A)
+  T2->>W: POST /materials/7/versions (base=1, файл B)
+  W->>W: перевірка CSRF, read_upload (тип, розмір, сигнатура)
+  par запит 1
+    W->>R: add_version(base=1)
+    R->>S: зберегти байти A
+    R->>D: BEGIN IMMEDIATE (отримує блокування запису)
+    R->>D: MAX(version_no)=1, base=1 ✓
+    R->>D: INSERT версія 2, UPDATE current, FTS, audit
+    R->>D: COMMIT
+    W-->>T1: 303 → картка: «Додано версію 2»
+  and запит 2
+    W->>R: add_version(base=1)
+    R->>S: зберегти байти B
+    R->>D: BEGIN IMMEDIATE (очікує завершення першого)
+    R->>D: MAX(version_no)=2, base=1 ✗
+    R->>D: ROLLBACK
+    R->>S: видалити байти B
+    W-->>T2: 303 → картка: «Матеріал уже оновлено до версії 2»
+  end

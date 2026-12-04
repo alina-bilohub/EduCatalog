@@ -1,0 +1,8 @@
+digraph G { graph [fontname="DejaVu Sans" dpi=200 pad=0.2 nodesep=0.35 ranksep=0.35]; node [fontname="DejaVu Sans" fontsize=11]; edge [fontname="DejaVu Sans" fontsize=10];
+  s [label="Початок" shape=box style="rounded,filled" fillcolor="#e5e7eb"]; a [label="Вхід: користувач, матеріал, Upload,\nкоментар, base_version_no" shape=box style=filled fillcolor="#eef2ff"]; b [label="Витягти текст для індексу;\nзберегти байти у сховище" shape=box style=filled fillcolor="#eef2ff"]; c [label="BEGIN IMMEDIATE" shape=box style=filled fillcolor="#eef2ff"];
+  d [label="manage(u, m)?" shape=diamond style=filled fillcolor="#fef3c7"]; e1 [label="403" shape=box style="rounded,filled" fillcolor="#fee2e2"]; f [label="Матеріал в архіві?" shape=diamond style=filled fillcolor="#fef3c7"]; e2 [label="409 «спочатку відновіть»" shape=box style="rounded,filled" fillcolor="#fee2e2"];
+  g [label="current = MAX(version_no)" shape=box style=filled fillcolor="#eef2ff"]; h [label="base = current?" shape=diamond style=filled fillcolor="#fef3c7"]; e3 [label="409 «уже оновлено до vN»" shape=box style="rounded,filled" fillcolor="#fee2e2"];
+  i [label="INSERT версії (current+1);\nUPDATE current_version_id;\nоновити FTS; запис в аудит" shape=box style=filled fillcolor="#eef2ff"]; j [label="COMMIT" shape=box style=filled fillcolor="#eef2ff"]; r [label="ROLLBACK;\nвидалити байти зі сховища" shape=box style="rounded,filled" fillcolor="#fee2e2"]; z [label="Кінець" shape=box style="rounded,filled" fillcolor="#e5e7eb"];
+  s -> a -> b -> c -> d; d -> e1 [label="ні"]; d -> f [label="так"]; f -> e2 [label="так"]; f -> g [label="ні"]; g -> h; h -> e3 [label="ні"]; h -> i [label="так"]; i -> j -> z;
+  e1 -> r; e2 -> r; e3 -> r; r -> z;
+}

@@ -1,0 +1,10 @@
+digraph G { rankdir=TB; compound=true; graph [fontname="DejaVu Sans" dpi=200 pad=0.2]; node [fontname="DejaVu Sans" fontsize=11]; edge [fontname="DejaVu Sans" fontsize=10]; node [shape=box style="rounded,filled" fillcolor="#eef2ff" color="#1d4ed8"];
+  subgraph cluster_ui { label="Представлення (HTTP, Jinja2)"; style=rounded; color="#6b7280";
+    auth [label="web/auth\nвхід, вихід"]; cat [label="web/catalog\nсписок, картка, файли"]; adm [label="web/admin\nкористувачі, дисципліни, журнал"]; api [label="web/api\n/health, /api/materials"]; tpl [label="templates + static" fillcolor="#fef3c7"]; }
+  subgraph cluster_dom { label="Прикладна логіка"; style=rounded; color="#6b7280";
+    repo [label="repo\nпошук, створення, версії,\nвидимість, архів, адміністрування"]; acc [label="access\nпредикати view/manage"]; fil [label="files\nвалідація, сховище, витяг тексту"]; sec [label="security\nпаролі, CSRF, блокування, аудит"]; }
+  subgraph cluster_data { label="Дані"; style=rounded; color="#6b7280";
+    dbm [label="db\nз'єднання, транзакції, міграції"]; sql [label="SQLite (WAL)\n+ FTS5" shape=cylinder fillcolor="#dcfce7"]; st [label="Сховище файлів\ninstance/storage/xx/uuid" shape=folder fillcolor="#dcfce7"]; }
+  auth -> sec; cat -> repo; adm -> repo; api -> repo; cat -> fil; cat -> tpl; adm -> tpl; auth -> tpl;
+  repo -> acc; repo -> fil; repo -> sec [label="audit"]; repo -> dbm; sec -> dbm; acc -> dbm; dbm -> sql; fil -> st;
+}

@@ -1,0 +1,8 @@
+digraph G { rankdir=LR; graph [fontname="DejaVu Sans" dpi=200 pad=0.2]; node [fontname="DejaVu Sans" fontsize=11]; edge [fontname="DejaVu Sans" fontsize=10]; node [shape=box style="rounded,filled" fillcolor="#eef2ff" color="#1d4ed8"];
+  B [label="Браузер користувача\n(Chrome / Safari / Firefox)"];
+  subgraph cluster_srv { label="Один вузол (ноутбук / VPS)"; style=rounded; color="#6b7280";
+    W [label="WSGI-сервер\nWerkzeug (демо) або gunicorn/waitress (експлуатація)"]; F [label="Flask-застосунок\nпакет catalog"];
+    DB [label="catalog.db (+ -wal, -shm)\nSQLite 3 + FTS5" shape=cylinder fillcolor="#dcfce7"]; S [label="instance/storage/\nфайли за випадковими іменами" shape=folder fillcolor="#dcfce7"];
+    K [label="instance/secret_key\n(права 0600)" shape=note fillcolor="#fef3c7"]; }
+  B -> W [label="HTTP(S)\ncookie сесії HttpOnly, SameSite=Lax"]; W -> F [label="WSGI"]; F -> DB [label="sqlite3 (локальний файл)"]; F -> S [label="читання / запис байтів"]; F -> K [style=dashed];
+}

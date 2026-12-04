@@ -1,0 +1,15 @@
+digraph G { rankdir=LR; graph [fontname="DejaVu Sans" dpi=200 pad=0.2]; node [fontname="DejaVu Sans" fontsize=11]; edge [fontname="DejaVu Sans" fontsize=10];
+  node [shape=ellipse style=filled fillcolor="#eef2ff" color="#1d4ed8"];
+  subgraph cluster_sys { label="Електронний каталог навчальних матеріалів"; style=rounded; color="#6b7280"; fontsize=12;
+    UC1 [label="Увійти / вийти"]; UC2 [label="Шукати та фільтрувати\nматеріали"]; UC3 [label="Переглянути картку\nта історію версій"];
+    UC4 [label="Завантажити дозволений\nфайл"]; UC5 [label="Створити матеріал"]; UC6 [label="Додати нову версію"];
+    UC7 [label="Змінити видимість\nі метадані"]; UC8 [label="Архівувати / відновити"]; UC9 [label="Керувати користувачами"];
+    UC10 [label="Керувати дисциплінами\nта складом"]; UC11 [label="Переглядати журнал\nподій"]; UC12 [label="Перевірити право\nдоступу"];
+  }
+  node [shape=box style="rounded,filled" fillcolor="#dcfce7" color="#166534"];
+  S [label="Студент"]; T [label="Викладач"]; A [label="Адміністратор"];
+  S -> UC1; S -> UC2; S -> UC3; S -> UC4;
+  T -> UC1; T -> UC2; T -> UC3; T -> UC4; T -> UC5; T -> UC6; T -> UC7; T -> UC8;
+  A -> UC1; A -> UC2; A -> UC3; A -> UC4; A -> UC8; A -> UC9; A -> UC10; A -> UC11;
+  UC3 -> UC12 [style=dashed label="«include»"]; UC4 -> UC12 [style=dashed label="«include»"]; UC2 -> UC12 [style=dashed label="«include»"];
+}

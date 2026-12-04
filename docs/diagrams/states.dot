@@ -1,0 +1,5 @@
+digraph G { rankdir=LR; graph [fontname="DejaVu Sans" dpi=200 pad=0.2]; node [fontname="DejaVu Sans" fontsize=11]; edge [fontname="DejaVu Sans" fontsize=10]; node [shape=box style="rounded,filled" fillcolor="#eef2ff" color="#1d4ed8"];
+  s [shape=circle label="" width=0.2 style=filled fillcolor=black]; A [label="active\n(видимий за категорією доступу)"]; R [label="archived\n(бачать лише керівники)"];
+  s -> A [label="створення (версія 1)"]; A -> A [label="нова версія: version_no + 1\nпопередні версії зберігаються"]; A -> A [label="зміна категорії / метаданих"];
+  A -> R [label="архівація (викладач дисципліни, адмін)"]; R -> A [label="відновлення"]; R -> R [label="нова версія → 409 Conflict" style=dashed];
+}
