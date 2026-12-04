@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Користувачі{% endblock %}
+{% block content %}
+<h1>Користувачі</h1>
+<section class="card">
+  <h2>Новий користувач</h2>
+  {% if error %}<p class="flash error" role="alert">{{ error }}</p>{% endif %}
+  <form method="post" class="grid">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div><label for="login">Логін</label><input id="login" name="login" required maxlength="32" value="{{ values.get('login','') }}"></div>
+    <div><label for="display_name">Ім'я</label><input id="display_name" name="display_name" required maxlength="100" value="{{ values.get('display_name','') }}"></div>
+    <div><label for="role">Роль</label><select id="role" name="role">
+      {% for k,v in ROLE.items() %}<option value="{{ k }}" {{ 'selected' if values.get('role')==k }}>{{ v }}</option>{% endfor %}</select></div>
+    <div><label for="password">Пароль (15–64 символи)</label><input id="password" name="password" type="password" required autocomplete="new-password" maxlength="64"></div>
+    <div class="actions"><button class="btn" type="submit">Створити</button></div>
+  </form>
+</section>
+<div class="tablewrap"><table class="list">
+  <thead><tr><th scope="col">Логін</th><th scope="col">Ім'я</th><th scope="col">Роль</th><th scope="col">Статус</th><th scope="col">Створено</th><th scope="col"></th></tr></thead>
+  <tbody>{% for u in rows %}<tr>
+    <td data-label="Логін">{{ u.login }}</td><td data-label="Ім'я">{{ u.display_name }}</td><td data-label="Роль">{{ ROLE[u.role] }}</td>
+    <td data-label="Статус">{{ 'активний' if u.is_active else 'вимкнений' }}</td><td data-label="Створено">{{ u.created_at|dt }}</td>
+    <td><form class="inline" method="post" action="{{ url_for('admin.user_active', uid=u.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="active" value="{{ 0 if u.is_active else 1 }}">
+      <button class="btn small ghost" type="submit">{{ 'Вимкнути' if u.is_active else 'Увімкнути' }}</button></form></td>
+  </tr>{% endfor %}</tbody></table></div>
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Архів' if archived else 'Каталог' }}{% endblock %}
+{% block content %}
+<h1>{{ 'Архів матеріалів' if archived else 'Каталог матеріалів' }}</h1>
+<form class="filters card" method="get" role="search" action="{{ url_for('catalog.archive' if archived else 'catalog.catalog') }}">
+  <div class="grid">
+    <div class="span2"><label for="q">Пошук</label>
+      <input id="q" name="q" type="search" value="{{ args.get('q','') }}" maxlength="100" placeholder="назва, слова, вміст"></div>
+    <div><label for="scope">Де шукати</label>
+      <select id="scope" name="scope">
+        <option value="all" {{ 'selected' if args.get('scope','all')=='all' }}>Метадані та вміст файлів</option>
+        <option value="meta" {{ 'selected' if args.get('scope')=='meta' }}>Лише назва, опис, ключові слова</option>
+      </select></div>
+    <div><label for="discipline">Дисципліна</label>
+      <select id="discipline" name="discipline"><option value="">Усі</option>
+        {% for d in disciplines %}<option value="{{ d.id }}" {{ 'selected' if args.get('discipline')==d.id|string }}>{{ d.code }} — {{ d.title }}</option>{% endfor %}
+      </select></div>
+    <div><label for="category">Доступ</label>
+      <select id="category" name="category"><option value="">Усі</option>
+        {% for c in categories %}<option value="{{ c.code }}" {{ 'selected' if args.get('category')==c.code }}>{{ c.title }}</option>{% endfor %}
+      </select></div>
+    <div><label for="ext">Тип файла</label>
+      <select id="ext" name="ext"><option value="">Усі</option>
+        {% for e in exts %}<option value="{{ e }}" {{ 'selected' if args.get('ext')==e }}>.{{ e }}</option>{% endfor %}
+      </select></div>
+    <div><label for="sort">Сортування</label>
+      <select id="sort" name="sort">
+        <option value="new" {{ 'selected' if args.get('sort','new')=='new' }}>Спочатку нові</option>
+        <option value="old" {{ 'selected' if args.get('sort')=='old' }}>Спочатку старі</option>
+        <option value="title" {{ 'selected' if args.get('sort')=='title' }}>За назвою</option>
+        <option value="size" {{ 'selected' if args.get('sort')=='size' }}>За розміром</option>
+      </select></div>
+  </div>
+  <div class="actions"><button class="btn" type="submit">Знайти</button>
+    <a class="btn ghost" href="{{ url_for('catalog.archive' if archived else 'catalog.catalog') }}">Скинути</a></div>
+</form>
+
+<p class="muted" id="count">Знайдено матеріалів: <strong>{{ total }}</strong>{% if pages > 1 %} · сторінка {{ page }} з {{ pages }}{% endif %}</p>
+
+{% if rows %}
+<div class="tablewrap">
+<table class="list">
+  <caption class="sr">Список матеріалів</caption>
+  <thead><tr><th scope="col">Матеріал</th><th scope="col">Дисципліна</th><th scope="col">Файл</th>
+    <th scope="col">Версія</th><th scope="col">Розмір</th><th scope="col">Оновлено</th><th scope="col">Доступ</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+  <tr>
+    <td data-label="Матеріал"><a href="{{ url_for('catalog.detail', mid=r.id) }}">{{ r.title }}</a>
+      <div class="muted small">{{ r.author }}</div></td>
+    <td data-label="Дисципліна">{{ r.dcode }}</td>
+    <td data-label="Файл">{{ r.original_name }} <span class="tag">.{{ r.ext }}</span></td>
+    <td data-label="Версія">v{{ r.version_no }}</td>
+    <td data-label="Розмір">{{ r.size_bytes|filesize }}</td>
+    <td data-label="Оновлено">{{ r.updated_at|dt }}</td>
+    <td data-label="Доступ"><span class="tag cat-{{ r.ccode }}">{{ r.ctitle }}</span></td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<section class="card empty" role="status">
+  <p><strong>Нічого не знайдено.</strong></p>
+  <p class="muted">{% if archived %}Архів порожній або немає збігів з фільтрами.{% else %}Змініть запит або скиньте фільтри. Матеріали з обмеженим доступом у списку не показуються.{% endif %}</p>
+</section>
+{% endif %}
+
+{% if pages > 1 %}
+<nav class="pager" aria-label="Сторінки">
+  {% if page > 1 %}<a class="btn ghost" href="?{{ query_args | urlencode }}{{ '&' if query_args }}page={{ page-1 }}">← Назад</a>{% endif %}
+  <span>Сторінка {{ page }} з {{ pages }}</span>
+  {% if page < pages %}<a class="btn ghost" href="?{{ query_args | urlencode }}{{ '&' if query_args }}page={{ page+1 }}">Далі →</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

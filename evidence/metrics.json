@@ -1,0 +1,782 @@
+{
+ "groups": {
+  "src (Python)": {
+   "files": 11,
+   "lines": 1379,
+   "code_lines": 1119
+  },
+  "tests": {
+   "files": 4,
+   "lines": 1157,
+   "code_lines": 939
+  },
+  "seed+tools": {
+   "files": 9,
+   "lines": 837,
+   "code_lines": 720
+  }
+ },
+ "modules": {
+  "src/catalog/__init__.py": {
+   "lines": 150,
+   "code_lines": 123,
+   "functions": 13
+  },
+  "src/catalog/access.py": {
+   "lines": 63,
+   "code_lines": 48,
+   "functions": 5
+  },
+  "src/catalog/db.py": {
+   "lines": 64,
+   "code_lines": 51,
+   "functions": 5
+  },
+  "src/catalog/files.py": {
+   "lines": 162,
+   "code_lines": 139,
+   "functions": 9
+  },
+  "src/catalog/repo.py": {
+   "lines": 419,
+   "code_lines": 342,
+   "functions": 27
+  },
+  "src/catalog/security.py": {
+   "lines": 72,
+   "code_lines": 48,
+   "functions": 9
+  },
+  "src/catalog/web/__init__.py": {
+   "lines": 39,
+   "code_lines": 30,
+   "functions": 7
+  },
+  "src/catalog/web/admin.py": {
+   "lines": 92,
+   "code_lines": 77,
+   "functions": 6
+  },
+  "src/catalog/web/api.py": {
+   "lines": 35,
+   "code_lines": 28,
+   "functions": 3
+  },
+  "src/catalog/web/auth.py": {
+   "lines": 56,
+   "code_lines": 46,
+   "functions": 3
+  },
+  "src/catalog/web/catalog.py": {
+   "lines": 227,
+   "code_lines": 187,
+   "functions": 18
+  }
+ },
+ "functions": [
+  {
+   "module": "__init__.py",
+   "name": "_secret",
+   "cc": 3,
+   "loc": 9
+  },
+  {
+   "module": "__init__.py",
+   "name": "create_app",
+   "cc": 16,
+   "loc": 117
+  },
+  {
+   "module": "__init__.py",
+   "name": "load_user",
+   "cc": 3,
+   "loc": 8
+  },
+  {
+   "module": "__init__.py",
+   "name": "headers",
+   "cc": 2,
+   "loc": 9
+  },
+  {
+   "module": "__init__.py",
+   "name": "ctx",
+   "cc": 1,
+   "loc": 2
+  },
+  {
+   "module": "__init__.py",
+   "name": "filesize",
+   "cc": 4,
+   "loc": 8
+  },
+  {
+   "module": "__init__.py",
+   "name": "fmt_dt",
+   "cc": 3,
+   "loc": 7
+  },
+  {
+   "module": "__init__.py",
+   "name": "wants_json",
+   "cc": 2,
+   "loc": 2
+  },
+  {
+   "module": "__init__.py",
+   "name": "problem",
+   "cc": 1,
+   "loc": 6
+  },
+  {
+   "module": "__init__.py",
+   "name": "render_error",
+   "cc": 2,
+   "loc": 5
+  },
+  {
+   "module": "__init__.py",
+   "name": "domain_error",
+   "cc": 1,
+   "loc": 2
+  },
+  {
+   "module": "__init__.py",
+   "name": "http_error",
+   "cc": 3,
+   "loc": 5
+  },
+  {
+   "module": "__init__.py",
+   "name": "unexpected",
+   "cc": 1,
+   "loc": 3
+  },
+  {
+   "module": "access.py",
+   "name": "manage_clause",
+   "cc": 3,
+   "loc": 10
+  },
+  {
+   "module": "access.py",
+   "name": "view_clause",
+   "cc": 2,
+   "loc": 13
+  },
+  {
+   "module": "access.py",
+   "name": "can_view",
+   "cc": 1,
+   "loc": 3
+  },
+  {
+   "module": "access.py",
+   "name": "can_manage",
+   "cc": 1,
+   "loc": 3
+  },
+  {
+   "module": "access.py",
+   "name": "can_create_in",
+   "cc": 3,
+   "loc": 8
+  },
+  {
+   "module": "db.py",
+   "name": "connect",
+   "cc": 1,
+   "loc": 9
+  },
+  {
+   "module": "db.py",
+   "name": "get_db",
+   "cc": 2,
+   "loc": 4
+  },
+  {
+   "module": "db.py",
+   "name": "close_db",
+   "cc": 2,
+   "loc": 4
+  },
+  {
+   "module": "db.py",
+   "name": "tx",
+   "cc": 2,
+   "loc": 10
+  },
+  {
+   "module": "db.py",
+   "name": "migrate",
+   "cc": 5,
+   "loc": 17
+  },
+  {
+   "module": "files.py",
+   "name": "clean_filename",
+   "cc": 6,
+   "loc": 9
+  },
+  {
+   "module": "files.py",
+   "name": "_check_signature",
+   "cc": 15,
+   "loc": 25
+  },
+  {
+   "module": "files.py",
+   "name": "read_upload",
+   "cc": 8,
+   "loc": 17
+  },
+  {
+   "module": "files.py",
+   "name": "store",
+   "cc": 1,
+   "loc": 9
+  },
+  {
+   "module": "files.py",
+   "name": "path_for",
+   "cc": 2,
+   "loc": 4
+  },
+  {
+   "module": "files.py",
+   "name": "remove",
+   "cc": 2,
+   "loc": 5
+  },
+  {
+   "module": "files.py",
+   "name": "extract_text",
+   "cc": 9,
+   "loc": 25
+  },
+  {
+   "module": "files.py",
+   "name": "__init__",
+   "cc": 1,
+   "loc": 4
+  },
+  {
+   "module": "files.py",
+   "name": "size",
+   "cc": 1,
+   "loc": 2
+  },
+  {
+   "module": "repo.py",
+   "name": "fts_query",
+   "cc": 5,
+   "loc": 9
+  },
+  {
+   "module": "repo.py",
+   "name": "search_materials",
+   "cc": 8,
+   "loc": 43
+  },
+  {
+   "module": "repo.py",
+   "name": "get_material",
+   "cc": 3,
+   "loc": 13
+  },
+  {
+   "module": "repo.py",
+   "name": "list_versions",
+   "cc": 1,
+   "loc": 5
+  },
+  {
+   "module": "repo.py",
+   "name": "get_version_for_access",
+   "cc": 5,
+   "loc": 13
+  },
+  {
+   "module": "repo.py",
+   "name": "record_download",
+   "cc": 1,
+   "loc": 2
+  },
+  {
+   "module": "repo.py",
+   "name": "disciplines_for",
+   "cc": 3,
+   "loc": 8
+  },
+  {
+   "module": "repo.py",
+   "name": "all_disciplines",
+   "cc": 1,
+   "loc": 2
+  },
+  {
+   "module": "repo.py",
+   "name": "categories",
+   "cc": 1,
+   "loc": 2
+  },
+  {
+   "module": "repo.py",
+   "name": "_clean_meta",
+   "cc": 7,
+   "loc": 9
+  },
+  {
+   "module": "repo.py",
+   "name": "_category_id",
+   "cc": 3,
+   "loc": 8
+  },
+  {
+   "module": "repo.py",
+   "name": "_reindex",
+   "cc": 3,
+   "loc": 9
+  },
+  {
+   "module": "repo.py",
+   "name": "_insert_version",
+   "cc": 2,
+   "loc": 7
+  },
+  {
+   "module": "repo.py",
+   "name": "_audit_denied",
+   "cc": 1,
+   "loc": 3
+  },
+  {
+   "module": "repo.py",
+   "name": "check_can_create",
+   "cc": 4,
+   "loc": 12
+  },
+  {
+   "module": "repo.py",
+   "name": "require_manage",
+   "cc": 3,
+   "loc": 7
+  },
+  {
+   "module": "repo.py",
+   "name": "create_material",
+   "cc": 2,
+   "loc": 19
+  },
+  {
+   "module": "repo.py",
+   "name": "add_version",
+   "cc": 9,
+   "loc": 35
+  },
+  {
+   "module": "repo.py",
+   "name": "update_material",
+   "cc": 5,
+   "loc": 20
+  },
+  {
+   "module": "repo.py",
+   "name": "set_archived",
+   "cc": 2,
+   "loc": 6
+  },
+  {
+   "module": "repo.py",
+   "name": "_set_archived",
+   "cc": 8,
+   "loc": 17
+  },
+  {
+   "module": "repo.py",
+   "name": "_require_admin",
+   "cc": 2,
+   "loc": 3
+  },
+  {
+   "module": "repo.py",
+   "name": "create_user",
+   "cc": 9,
+   "loc": 20
+  },
+  {
+   "module": "repo.py",
+   "name": "set_user_active",
+   "cc": 6,
+   "loc": 9
+  },
+  {
+   "module": "repo.py",
+   "name": "create_discipline",
+   "cc": 7,
+   "loc": 15
+  },
+  {
+   "module": "repo.py",
+   "name": "assign_member",
+   "cc": 6,
+   "loc": 17
+  },
+  {
+   "module": "repo.py",
+   "name": "__init__",
+   "cc": 1,
+   "loc": 3
+  },
+  {
+   "module": "security.py",
+   "name": "validate_password",
+   "cc": 6,
+   "loc": 9
+  },
+  {
+   "module": "security.py",
+   "name": "hash_password",
+   "cc": 1,
+   "loc": 2
+  },
+  {
+   "module": "security.py",
+   "name": "verify_password",
+   "cc": 3,
+   "loc": 2
+  },
+  {
+   "module": "security.py",
+   "name": "csrf_token",
+   "cc": 2,
+   "loc": 6
+  },
+  {
+   "module": "security.py",
+   "name": "verify_csrf",
+   "cc": 4,
+   "loc": 5
+  },
+  {
+   "module": "security.py",
+   "name": "is_locked",
+   "cc": 1,
+   "loc": 4
+  },
+  {
+   "module": "security.py",
+   "name": "register_failure",
+   "cc": 1,
+   "loc": 2
+  },
+  {
+   "module": "security.py",
+   "name": "clear_failures",
+   "cc": 1,
+   "loc": 2
+  },
+  {
+   "module": "security.py",
+   "name": "audit",
+   "cc": 1,
+   "loc": 5
+  },
+  {
+   "module": "__init__.py",
+   "name": "login_required",
+   "cc": 3,
+   "loc": 9
+  },
+  {
+   "module": "__init__.py",
+   "name": "roles_required",
+   "cc": 2,
+   "loc": 10
+  },
+  {
+   "module": "__init__.py",
+   "name": "csrf_protected",
+   "cc": 1,
+   "loc": 6
+  },
+  {
+   "module": "__init__.py",
+   "name": "wrapped",
+   "cc": 3,
+   "loc": 6
+  },
+  {
+   "module": "__init__.py",
+   "name": "deco",
+   "cc": 2,
+   "loc": 8
+  },
+  {
+   "module": "__init__.py",
+   "name": "wrapped",
+   "cc": 1,
+   "loc": 3
+  },
+  {
+   "module": "__init__.py",
+   "name": "wrapped",
+   "cc": 2,
+   "loc": 4
+  },
+  {
+   "module": "admin.py",
+   "name": "_uid",
+   "cc": 2,
+   "loc": 5
+  },
+  {
+   "module": "admin.py",
+   "name": "users",
+   "cc": 4,
+   "loc": 17
+  },
+  {
+   "module": "admin.py",
+   "name": "user_active",
+   "cc": 1,
+   "loc": 4
+  },
+  {
+   "module": "admin.py",
+   "name": "disciplines",
+   "cc": 3,
+   "loc": 21
+  },
+  {
+   "module": "admin.py",
+   "name": "add_member",
+   "cc": 1,
+   "loc": 4
+  },
+  {
+   "module": "admin.py",
+   "name": "audit",
+   "cc": 1,
+   "loc": 8
+  },
+  {
+   "module": "api.py",
+   "name": "health",
+   "cc": 1,
+   "loc": 4
+  },
+  {
+   "module": "api.py",
+   "name": "materials",
+   "cc": 6,
+   "loc": 14
+  },
+  {
+   "module": "api.py",
+   "name": "i",
+   "cc": 2,
+   "loc": 5
+  },
+  {
+   "module": "auth.py",
+   "name": "_safe_next",
+   "cc": 6,
+   "loc": 6
+  },
+  {
+   "module": "auth.py",
+   "name": "login",
+   "cc": 9,
+   "loc": 25
+  },
+  {
+   "module": "auth.py",
+   "name": "logout",
+   "cc": 1,
+   "loc": 4
+  },
+  {
+   "module": "catalog.py",
+   "name": "_int",
+   "cc": 2,
+   "loc": 5
+  },
+  {
+   "module": "catalog.py",
+   "name": "_upload_status",
+   "cc": 2,
+   "loc": 2
+  },
+  {
+   "module": "catalog.py",
+   "name": "index",
+   "cc": 2,
+   "loc": 4
+  },
+  {
+   "module": "catalog.py",
+   "name": "_listing",
+   "cc": 9,
+   "loc": 18
+  },
+  {
+   "module": "catalog.py",
+   "name": "catalog",
+   "cc": 1,
+   "loc": 2
+  },
+  {
+   "module": "catalog.py",
+   "name": "archive",
+   "cc": 1,
+   "loc": 2
+  },
+  {
+   "module": "catalog.py",
+   "name": "detail",
+   "cc": 7,
+   "loc": 15
+  },
+  {
+   "module": "catalog.py",
+   "name": "_file_state",
+   "cc": 7,
+   "loc": 11
+  },
+  {
+   "module": "catalog.py",
+   "name": "_file_exists",
+   "cc": 2,
+   "loc": 5
+  },
+  {
+   "module": "catalog.py",
+   "name": "_form_values",
+   "cc": 2,
+   "loc": 3
+  },
+  {
+   "module": "catalog.py",
+   "name": "new",
+   "cc": 5,
+   "loc": 25
+  },
+  {
+   "module": "catalog.py",
+   "name": "add_version",
+   "cc": 3,
+   "loc": 17
+  },
+  {
+   "module": "catalog.py",
+   "name": "edit",
+   "cc": 4,
+   "loc": 18
+  },
+  {
+   "module": "catalog.py",
+   "name": "archive_material",
+   "cc": 1,
+   "loc": 4
+  },
+  {
+   "module": "catalog.py",
+   "name": "restore_material",
+   "cc": 1,
+   "loc": 4
+  },
+  {
+   "module": "catalog.py",
+   "name": "_send",
+   "cc": 2,
+   "loc": 7
+  },
+  {
+   "module": "catalog.py",
+   "name": "download",
+   "cc": 1,
+   "loc": 6
+  },
+  {
+   "module": "catalog.py",
+   "name": "view",
+   "cc": 2,
+   "loc": 6
+  }
+ ],
+ "templates": {
+  "admin_audit.html": 12,
+  "admin_disciplines.html": 26,
+  "admin_users.html": 28,
+  "base.html": 45,
+  "catalog.html": 73,
+  "error.html": 9,
+  "login.html": 17,
+  "material.html": 76,
+  "material_edit.html": 23,
+  "material_form.html": 30,
+  "preview_unsupported.html": 10
+ },
+ "sql": {
+  "001_init.sql": 88,
+  "002_fts.sql": 5,
+  "003_indexes.sql": 11
+ },
+ "cc_summary": {
+  "functions": 105,
+  "mean": 3.26,
+  "max": 16,
+  "over10": [
+   {
+    "module": "__init__.py",
+    "name": "create_app",
+    "cc": 16,
+    "loc": 117
+   },
+   {
+    "module": "files.py",
+    "name": "_check_signature",
+    "cc": 15,
+    "loc": 25
+   }
+  ],
+  "top5": [
+   {
+    "module": "__init__.py",
+    "name": "create_app",
+    "cc": 16,
+    "loc": 117
+   },
+   {
+    "module": "files.py",
+    "name": "_check_signature",
+    "cc": 15,
+    "loc": 25
+   },
+   {
+    "module": "files.py",
+    "name": "extract_text",
+    "cc": 9,
+    "loc": 25
+   },
+   {
+    "module": "repo.py",
+    "name": "add_version",
+    "cc": 9,
+    "loc": 35
+   },
+   {
+    "module": "repo.py",
+    "name": "create_user",
+    "cc": 9,
+    "loc": 20
+   }
+  ]
+ },
+ "css_lines": 52,
+ "duplication": {
+  "duplicated_lines": 0,
+  "percent": 0.0
+ }
+}

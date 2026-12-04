@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Каталог{% endblock %} — Електронний каталог навчальних матеріалів</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<a class="skip" href="#main">Перейти до вмісту</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="{{ url_for('catalog.index') }}">Каталог навчальних матеріалів</a>
+    {% if current_user %}
+    <nav aria-label="Основна навігація">
+      <a href="{{ url_for('catalog.catalog') }}">Каталог</a>
+      {% if current_user.role in ('teacher','admin') %}
+        <a href="{{ url_for('catalog.new') }}">Додати матеріал</a>
+        <a href="{{ url_for('catalog.archive') }}">Архів</a>
+      {% endif %}
+      {% if current_user.role == 'admin' %}
+        <a href="{{ url_for('admin.users') }}">Користувачі</a>
+        <a href="{{ url_for('admin.disciplines') }}">Дисципліни</a>
+        <a href="{{ url_for('admin.audit') }}">Журнал</a>
+      {% endif %}
+    </nav>
+    <form class="who" method="post" action="{{ url_for('auth.logout') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <span>{{ current_user.display_name }} ({{ ROLE[current_user.role] }})</span>
+      <button class="btn small ghost" type="submit">Вийти</button>
+    </form>
+    {% endif %}
+  </div>
+</header>
+<main id="main" class="wrap">
+  <div aria-live="polite">
+  {% for category, msg in get_flashed_messages(with_categories=true) %}
+    <p class="flash {{ category }}" role="status">{{ msg }}</p>
+  {% endfor %}
+  </div>
+  {% block content %}{% endblock %}
+</main>
+<footer class="wrap foot">Курсова робота, варіант 4 · Flask + SQLite</footer>
+</body>
+</html>

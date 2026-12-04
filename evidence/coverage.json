@@ -1,0 +1,137 @@
+{
+ "tool": "sys.monitoring line coverage (власний скрипт)",
+ "total_percent": 94.7,
+ "statements": 1062,
+ "covered": 1006,
+ "files": {
+  "src/catalog/__init__.py": {
+   "statements": 122,
+   "covered": 107,
+   "percent": 87.7,
+   "missing": [
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    51,
+    100,
+    105,
+    108,
+    109,
+    144,
+    145
+   ]
+  },
+  "src/catalog/access.py": {
+   "statements": 32,
+   "covered": 31,
+   "percent": 96.9,
+   "missing": [
+    58
+   ]
+  },
+  "src/catalog/db.py": {
+   "statements": 47,
+   "covered": 46,
+   "percent": 97.9,
+   "missing": [
+    58
+   ]
+  },
+  "src/catalog/files.py": {
+   "statements": 134,
+   "covered": 128,
+   "percent": 95.5,
+   "missing": [
+    75,
+    77,
+    78,
+    134,
+    135,
+    157
+   ]
+  },
+  "src/catalog/repo.py": {
+   "statements": 317,
+   "covered": 288,
+   "percent": 90.9,
+   "missing": [
+    150,
+    154,
+    155,
+    173,
+    175,
+    220,
+    221,
+    223,
+    254,
+    255,
+    256,
+    269,
+    271,
+    277,
+    278,
+    288,
+    289,
+    290,
+    304,
+    306,
+    314,
+    315,
+    316,
+    331,
+    350,
+    381,
+    392,
+    409,
+    411
+   ]
+  },
+  "src/catalog/security.py": {
+   "statements": 46,
+   "covered": 46,
+   "percent": 100.0,
+   "missing": []
+  },
+  "src/catalog/web/__init__.py": {
+   "statements": 30,
+   "covered": 30,
+   "percent": 100.0,
+   "missing": []
+  },
+  "src/catalog/web/admin.py": {
+   "statements": 75,
+   "covered": 73,
+   "percent": 97.3,
+   "missing": [
+    15,
+    16
+   ]
+  },
+  "src/catalog/web/api.py": {
+   "statements": 28,
+   "covered": 28,
+   "percent": 100.0,
+   "missing": []
+  },
+  "src/catalog/web/auth.py": {
+   "statements": 45,
+   "covered": 45,
+   "percent": 100.0,
+   "missing": []
+  },
+  "src/catalog/web/catalog.py": {
+   "statements": 186,
+   "covered": 184,
+   "percent": 98.9,
+   "missing": [
+    29,
+    133
+   ]
+  }
+ }
+}

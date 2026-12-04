@@ -1,0 +1,26 @@
+{
+ "catalog": {
+  "ttfb": 5.8,
+  "dcl": 21.4,
+  "load": 26.1,
+  "lcp": 40,
+  "cls": 0,
+  "bytes": 11082
+ },
+ "search": {
+  "ttfb": 5,
+  "dcl": 19.2,
+  "load": 20.6,
+  "lcp": 36,
+  "cls": 0,
+  "bytes": 8936
+ },
+ "card": {
+  "ttfb": 4.7,
+  "dcl": 21,
+  "load": 24.5,
+  "lcp": 40,
+  "cls": 0,
+  "bytes": 6893
+ }
+}

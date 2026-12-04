@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Новий матеріал{% endblock %}
+{% block content %}
+<h1>Новий матеріал</h1>
+<section class="card narrow2">
+  {% if error %}<p class="flash error" role="alert">{{ error }}</p>{% endif %}
+  {% if not disciplines %}<p class="flash error" role="status">Вас ще не призначено на жодну дисципліну. Зверніться до адміністратора.</p>{% endif %}
+  <form method="post" action="{{ url_for('catalog.new') }}" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="discipline_id">Дисципліна</label>
+    <select id="discipline_id" name="discipline_id" required>
+      <option value="">— оберіть —</option>
+      {% for d in disciplines %}<option value="{{ d.id }}" {{ 'selected' if values.get('discipline_id')==d.id|string }}>{{ d.code }} — {{ d.title }}</option>{% endfor %}
+    </select>
+    <label for="title">Назва (3–200 символів)</label>
+    <input id="title" name="title" type="text" required maxlength="200" value="{{ values.get('title','') }}">
+    <label for="description">Опис</label>
+    <textarea id="description" name="description" rows="4" maxlength="2000">{{ values.get('description','') }}</textarea>
+    <label for="keywords">Ключові слова (через кому)</label>
+    <input id="keywords" name="keywords" type="text" maxlength="300" value="{{ values.get('keywords','') }}">
+    <label for="category_id">Категорія доступу</label>
+    <select id="category_id" name="category_id" required>
+      {% for c in categories %}<option value="{{ c.id }}" {{ 'selected' if values.get('category_id')==c.id|string }}>{{ c.title }} — {{ c.description }}</option>{% endfor %}
+    </select>
+    <label for="file">Файл (типи: {{ exts|join(', ') }}; до {{ max_mb }} МБ)</label>
+    <input id="file" name="file" type="file" required>
+    <button class="btn" type="submit">Створити</button>
+  </form>
+</section>
+{% endblock %}

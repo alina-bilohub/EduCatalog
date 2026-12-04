@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Перегляд недоступний{% endblock %}
+{% block content %}
+<section class="card narrow" role="status">
+  <h1>Попередній перегляд недоступний</h1>
+  <p>Формат «.{{ v.ext }}» не підтримує перегляд у браузері. Файл «{{ v.original_name }}» можна завантажити.</p>
+  <p><a class="btn" href="{{ url_for('catalog.download', vid=v.id) }}">Завантажити</a>
+     <a href="{{ url_for('catalog.detail', mid=v.material_id) }}">До матеріалу</a></p>
+</section>
+{% endblock %}

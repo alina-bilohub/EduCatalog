@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Редагування{% endblock %}
+{% block content %}
+<h1>Редагування матеріалу</h1>
+<section class="card narrow2">
+  {% if error %}<p class="flash error" role="alert">{{ error }}</p>{% endif %}
+  <form method="post" action="{{ url_for('catalog.edit', mid=m.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="title">Назва</label>
+    <input id="title" name="title" type="text" required maxlength="200" value="{{ values.get('title','') }}">
+    <label for="description">Опис</label>
+    <textarea id="description" name="description" rows="4" maxlength="2000">{{ values.get('description','') }}</textarea>
+    <label for="keywords">Ключові слова</label>
+    <input id="keywords" name="keywords" type="text" maxlength="300" value="{{ values.get('keywords','') }}">
+    <label for="category_id">Категорія доступу</label>
+    <select id="category_id" name="category_id">
+      {% for c in categories %}<option value="{{ c.id }}" {{ 'selected' if values.get('category_id')|string==c.id|string }}>{{ c.title }} — {{ c.description }}</option>{% endfor %}
+    </select>
+    <div class="actions"><button class="btn" type="submit">Зберегти</button>
+    <a class="btn ghost" href="{{ url_for('catalog.detail', mid=m.id) }}">Скасувати</a></div>
+  </form>
+</section>
+{% endblock %}

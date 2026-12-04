@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Дисципліни{% endblock %}
+{% block content %}
+<h1>Дисципліни</h1>
+<section class="card">
+  <h2>Нова дисципліна</h2>
+  {% if error %}<p class="flash error" role="alert">{{ error }}</p>{% endif %}
+  <form method="post" class="grid">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div><label for="code">Код</label><input id="code" name="code" required maxlength="20"></div>
+    <div class="span2"><label for="title">Назва</label><input id="title" name="title" required maxlength="150"></div>
+    <div class="actions"><button class="btn" type="submit">Створити</button></div>
+  </form>
+</section>
+<div class="tablewrap"><table class="list">
+  <thead><tr><th scope="col">Код</th><th scope="col">Назва</th><th scope="col">Викладачі</th><th scope="col">Студентів</th><th scope="col">Матеріалів</th><th scope="col">Прив'язати користувача</th></tr></thead>
+  <tbody>{% for d in rows %}<tr>
+    <td data-label="Код">{{ d.code }}</td><td data-label="Назва">{{ d.title }}</td><td data-label="Викладачі">{{ d.teachers or '—' }}</td>
+    <td data-label="Студентів">{{ d.students }}</td><td data-label="Матеріалів">{{ d.materials }}</td>
+    <td><form class="inline" method="post" action="{{ url_for('admin.add_member', did=d.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label class="sr" for="u{{ d.id }}">Користувач для {{ d.code }}</label>
+      <select id="u{{ d.id }}" name="user_id">{% for u in members %}<option value="{{ u.id }}">{{ u.display_name }} ({{ ROLE[u.role] }})</option>{% endfor %}</select>
+      <button class="btn small" type="submit">Додати</button></form></td>
+  </tr>{% endfor %}</tbody></table></div>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ status }}{% endblock %}
+{% block content %}
+<section class="card narrow" role="alert">
+  <h1>{{ status }} — {{ title }}</h1>
+  <p>{{ detail }}</p>
+  <p><a href="{{ url_for('catalog.index') }}">Повернутися до каталогу</a></p>
+</section>
+{% endblock %}

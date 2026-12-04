@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}{{ m.title }}{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('catalog.archive' if m.status=='archived' else 'catalog.catalog') }}">← До списку</a></p>
+<article class="card">
+  <h1>{{ m.title }}</h1>
+  {% if m.status == 'archived' %}<div class="flash error" role="status">Матеріал в архіві{% if manage %}. <form class="inline" method="post" action="{{ url_for('catalog.restore_material', mid=m.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn small" type="submit">Відновити</button></form>{% endif %}</div>{% endif %}
+  <dl class="meta">
+    <dt>Дисципліна</dt><dd>{{ m.dcode }} — {{ m.dtitle }}</dd>
+    <dt>Автор</dt><dd>{{ m.author }}</dd>
+    <dt>Доступ</dt><dd><span class="tag cat-{{ m.ccode }}">{{ m.ctitle }}</span></dd>
+    <dt>Ключові слова</dt><dd>{{ m.keywords or '—' }}</dd>
+    <dt>Створено</dt><dd>{{ m.created_at|dt }}</dd>
+    <dt>Оновлено</dt><dd>{{ m.updated_at|dt }}</dd>
+  </dl>
+  <h2>Опис</h2>
+  <p>{{ m.description or 'Опис відсутній.' }}</p>
+
+  <h2>Поточний файл</h2>
+  {% if cur %}
+  <table class="list">
+    <thead><tr><th scope="col">Назва файла</th><th scope="col">Тип</th><th scope="col">Розмір</th><th scope="col">Дата</th><th scope="col">Версія</th></tr></thead>
+    <tbody><tr><td data-label="Назва файла">{{ cur.original_name }}</td><td data-label="Тип">.{{ cur.ext }}</td>
+      <td data-label="Розмір">{{ cur.size_bytes|filesize }}</td><td data-label="Дата">{{ cur.uploaded_at|dt }}</td>
+      <td data-label="Версія">v{{ cur.version_no }}</td></tr></tbody>
+  </table>
+  {% if file_missing %}<div class="flash error" role="alert">Файл поточної версії відсутній у сховищі, тому завантаження та перегляд недоступні. Зверніться до адміністратора{% if manage and m.status == 'active' %} або додайте нову версію нижче{% endif %}.</div>{% endif %}
+  <p class="actions">
+    {% if not file_missing %}<a class="btn" href="{{ url_for('catalog.download', vid=cur.id) }}">Завантажити</a>{% endif %}
+    {% if can_view_inline %}<a class="btn ghost" href="{{ url_for('catalog.view', vid=cur.id) }}">Переглянути</a>{% endif %}
+    {% if manage and m.status == 'active' %}<a class="btn ghost" href="{{ url_for('catalog.edit', mid=m.id) }}">Редагувати / змінити доступ</a>
+      <form class="inline" method="post" action="{{ url_for('catalog.archive_material', mid=m.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn danger" type="submit">В архів</button></form>{% endif %}
+  </p>
+  {% if cur.text_status == 'unsupported' %}<p class="muted" role="note">Для формату «.{{ cur.ext }}» перегляд у браузері та пошук за вмістом недоступні; матеріал знаходиться за назвою, описом і ключовими словами.</p>
+  {% elif cur.text_status == 'empty' %}<p class="muted" role="note">З файла не вдалося витягти текст (можливо, це скан). Пошук за вмістом для нього не працює.</p>
+  {% elif cur.text_status == 'failed' %}<p class="muted" role="note">Файл пошкоджений або має нестандартну структуру: текст не проіндексовано, але завантажити його можна.</p>{% endif %}
+  {% if preview is not none %}<h3>Попередній перегляд</h3><pre class="preview">{{ preview }}</pre>{% endif %}
+  {% endif %}
+</article>
+
+<section class="card">
+  <h2>Історія версій</h2>
+  <div class="tablewrap">
+  <table class="list">
+    <thead><tr><th scope="col">Версія</th><th scope="col">Файл</th><th scope="col">Розмір</th><th scope="col">Дата</th><th scope="col">Хто завантажив</th><th scope="col">Коментар</th>{% if manage %}<th scope="col">Завантажень</th><th scope="col"></th>{% endif %}</tr></thead>
+    <tbody>
+    {% for v in versions %}
+    <tr {% if v.id == m.current_version_id %}class="current"{% endif %}>
+      <td data-label="Версія">v{{ v.version_no }}{% if v.id == m.current_version_id %} <span class="tag">поточна</span>{% endif %}</td>
+      <td data-label="Файл">{{ v.original_name }}</td><td data-label="Розмір">{{ v.size_bytes|filesize }}</td>
+      <td data-label="Дата">{{ v.uploaded_at|dt }}</td><td data-label="Хто завантажив">{{ v.uploader }}</td>
+      <td data-label="Коментар">{{ v.comment or '—' }}</td>
+      {% if manage %}<td data-label="Завантажень">{{ v.downloads }}</td>
+      <td>{% if v.id in missing %}<span class="muted">файл відсутній</span>{% else %}<a href="{{ url_for('catalog.download', vid=v.id) }}">Завантажити</a>{% endif %}</td>{% endif %}
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% if not manage and versions|length > 1 %}<p class="muted small">Попередні версії доступні лише викладачам дисципліни.</p>{% endif %}
+</section>
+
+{% if manage and m.status == 'active' %}
+<section class="card">
+  <h2>Додати нову версію</h2>
+  <p class="muted">Поточна версія: v{{ cur.version_no if cur else 0 }}. Попередні версії не перезаписуються. Допустимі типи: {{ exts|join(', ') }}; максимум {{ max_mb }} МБ.</p>
+  <form method="post" action="{{ url_for('catalog.add_version', mid=m.id) }}" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="base_version_no" value="{{ cur.version_no if cur else 0 }}">
+    <label for="file">Файл</label><input id="file" name="file" type="file" required>
+    <label for="comment">Що змінено (необов'язково)</label>
+    <input id="comment" name="comment" type="text" maxlength="500">
+    <button class="btn" type="submit">Завантажити версію</button>
+  </form>
+</section>
+{% endif %}
+{% endblock %}

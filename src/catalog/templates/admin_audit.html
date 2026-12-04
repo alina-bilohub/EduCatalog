@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Журнал{% endblock %}
+{% block content %}
+<h1>Журнал подій і завантажень</h1>
+<section class="card"><h2>Найпопулярніші завантаження</h2>
+{% if stats %}<ol>{% for s in stats %}<li>{{ s.title }} (v{{ s.version_no }}) — {{ s.n }}</li>{% endfor %}</ol>{% else %}<p class="muted">Завантажень ще не було.</p>{% endif %}</section>
+<div class="tablewrap"><table class="list">
+  <caption class="sr">Останні 200 подій</caption>
+  <thead><tr><th scope="col">Час</th><th scope="col">Користувач</th><th scope="col">Подія</th><th scope="col">Об'єкт</th><th scope="col">Деталі</th></tr></thead>
+  <tbody>{% for a in rows %}<tr><td data-label="Час">{{ a.at|dt }}</td><td data-label="Користувач">{{ a.login or '—' }}</td>
+  <td data-label="Подія">{{ a.action }}</td><td data-label="Об'єкт">{{ a.object_type }} {{ a.object_id or '' }}</td><td data-label="Деталі">{{ a.detail }}</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

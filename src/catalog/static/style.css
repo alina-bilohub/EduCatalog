@@ -1,0 +1,52 @@
+:root{--bg:#f5f7fa;--card:#fff;--ink:#1b2430;--muted:#4b5563;--line:#d5dbe3;--brand:#1d4ed8;--brand-d:#1e3a8a;--ok:#14532d;--okbg:#dcfce7;--err:#7f1d1d;--errbg:#fee2e2}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.skip{position:absolute;left:-999px;top:0;background:#fff;padding:8px;z-index:10}.skip:focus{left:8px}
+.top{background:var(--brand-d);color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding-top:10px;padding-bottom:10px}
+.brand{font-weight:700;color:#fff;text-decoration:none;font-size:18px}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 14px;flex:1}
+.top nav a{color:#fff;padding:4px 2px}
+.who{display:flex;gap:10px;align-items:center;font-size:14px}
+main{padding-top:20px;padding-bottom:30px}
+h1{font-size:26px;margin:0 0 14px}h2{font-size:19px;margin:18px 0 8px}h3{font-size:16px}
+a{color:var(--brand)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.top a{color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:16px}
+.narrow{max-width:420px;margin:30px auto}.narrow2{max-width:720px}
+label{display:block;margin:12px 0 4px;font-weight:600;font-size:14px}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid #8b95a3;border-radius:6px;font:inherit;background:#fff;color:var(--ink)}
+input[type=file]{padding:6px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 14px;align-items:end}
+.span2{grid-column:span 2}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.btn{display:inline-block;background:var(--brand);color:#fff;border:1px solid var(--brand);border-radius:6px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--brand-d)}.btn.ghost{background:#fff;color:var(--brand)}.btn.ghost:hover{background:#eef2ff}
+.btn.danger{background:#b91c1c;border-color:#b91c1c}.btn.small{padding:4px 10px;font-size:14px}
+.top .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+form.inline{display:inline-flex;gap:6px;align-items:center;margin:0}form.inline select{width:auto}
+.flash{padding:10px 14px;border-radius:8px;margin:0 0 14px}.flash.ok{background:var(--okbg);color:var(--ok)}.flash.error{background:var(--errbg);color:var(--err)}
+.muted{color:var(--muted)}.small{font-size:13px}
+.tag{display:inline-block;background:#e5e7eb;border-radius:4px;padding:1px 7px;font-size:12px;color:#111827}
+.cat-public{background:#dcfce7}.cat-course{background:#dbeafe}.cat-staff{background:#fef3c7}.cat-private{background:#fee2e2}
+.tablewrap{overflow-x:auto}
+table.list{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line)}
+table.list th,table.list td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+table.list th{background:#eef2f7;font-size:14px;white-space:nowrap}
+tr.current td{background:#f0f9ff}
+dl.meta{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;margin:0 0 8px}dl.meta dt{font-weight:600}dl.meta dd{margin:0}
+pre.preview{background:#f3f4f6;border:1px solid var(--line);padding:10px;overflow:auto;max-height:340px;white-space:pre-wrap}
+.pager{display:flex;gap:14px;align-items:center;justify-content:center;margin-top:14px}
+.empty{text-align:center}.sr{position:absolute;left:-9999px}
+.foot{color:var(--muted);font-size:13px;padding-bottom:20px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){
+ .grid{grid-template-columns:1fr}.span2{grid-column:auto}
+ table.list thead{position:absolute;left:-9999px}
+ table.list,table.list tbody,table.list tr,table.list td{display:block;width:100%}
+ table.list tr{border-bottom:2px solid var(--line);padding:6px 0}
+ table.list td{border:0;padding:3px 10px}
+ table.list td[data-label]::before{content:attr(data-label) ": ";font-weight:600;color:var(--muted)}
+ .bar{flex-direction:column;align-items:flex-start}
+}

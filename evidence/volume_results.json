@@ -1,0 +1,170 @@
+{
+ "100": {
+  "db_mb": 0.32,
+  "bulk_load_s": 0.0,
+  "catalog_student": {
+   "median": 1.976,
+   "p95": 2.181
+  },
+  "catalog_admin": {
+   "median": 1.894,
+   "p95": 1.938
+  },
+  "catalog_admin_last_page": {
+   "median": 1.948,
+   "p95": 1.985
+  },
+  "search_title_word_student": {
+   "median": 1.845,
+   "p95": 1.967
+  },
+  "search_fulltext_student": {
+   "median": 1.883,
+   "p95": 1.925
+  },
+  "filter_combo_student": {
+   "median": 1.957,
+   "p95": 2.058
+  },
+  "sort_size_admin": {
+   "median": 1.882,
+   "p95": 2.002
+  },
+  "sql_like_scan": {
+   "median": 0.021,
+   "p95": 0.033
+  },
+  "sql_fts5": {
+   "median": 0.007,
+   "p95": 0.012
+  },
+  "fts_hits": 4,
+  "materials": 100
+ },
+ "1000": {
+  "db_mb": 1.72,
+  "bulk_load_s": 0.0,
+  "catalog_student": {
+   "median": 3.381,
+   "p95": 3.621
+  },
+  "catalog_admin": {
+   "median": 2.798,
+   "p95": 2.905
+  },
+  "catalog_admin_last_page": {
+   "median": 3.433,
+   "p95": 3.755
+  },
+  "search_title_word_student": {
+   "median": 2.29,
+   "p95": 2.438
+  },
+  "search_fulltext_student": {
+   "median": 2.43,
+   "p95": 2.465
+  },
+  "filter_combo_student": {
+   "median": 2.343,
+   "p95": 2.601
+  },
+  "sort_size_admin": {
+   "median": 2.425,
+   "p95": 2.478
+  },
+  "sql_like_scan": {
+   "median": 0.161,
+   "p95": 0.183
+  },
+  "sql_fts5": {
+   "median": 0.015,
+   "p95": 0.038
+  },
+  "fts_hits": 55,
+  "materials": 1000
+ },
+ "10000": {
+  "db_mb": 15.53,
+  "bulk_load_s": 0.4,
+  "catalog_student": {
+   "median": 13.408,
+   "p95": 14.568
+  },
+  "catalog_admin": {
+   "median": 12.197,
+   "p95": 12.66
+  },
+  "catalog_admin_last_page": {
+   "median": 25.539,
+   "p95": 26.269
+  },
+  "search_title_word_student": {
+   "median": 5.296,
+   "p95": 5.468
+  },
+  "search_fulltext_student": {
+   "median": 6.457,
+   "p95": 6.709
+  },
+  "filter_combo_student": {
+   "median": 7.002,
+   "p95": 7.377
+  },
+  "sort_size_admin": {
+   "median": 8.402,
+   "p95": 9.514
+  },
+  "sql_like_scan": {
+   "median": 1.717,
+   "p95": 1.807
+  },
+  "sql_fts5": {
+   "median": 0.104,
+   "p95": 0.153
+  },
+  "fts_hits": 480,
+  "materials": 10000
+ },
+ "50000": {
+  "db_mb": 77.91,
+  "bulk_load_s": 2.1,
+  "catalog_student": {
+   "median": 34.208,
+   "p95": 41.901
+  },
+  "catalog_admin": {
+   "median": 25.46,
+   "p95": 30.171
+  },
+  "catalog_admin_last_page": {
+   "median": 153.014,
+   "p95": 194.687
+  },
+  "search_title_word_student": {
+   "median": 14.059,
+   "p95": 16.41
+  },
+  "search_fulltext_student": {
+   "median": 15.179,
+   "p95": 19.337
+  },
+  "filter_combo_student": {
+   "median": 30.429,
+   "p95": 35.559
+  },
+  "sort_size_admin": {
+   "median": 36.219,
+   "p95": 48.26
+  },
+  "sql_like_scan": {
+   "median": 10.84,
+   "p95": 13.221
+  },
+  "sql_fts5": {
+   "median": 1.926,
+   "p95": 1.977
+  },
+  "fts_hits": 2345,
+  "materials": 50000
+ }
+}
